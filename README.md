@@ -21,6 +21,8 @@ Relay reads `relay.source.api`, `relay.source.id`, and `relay.source.class` from
 
 The source owns its own HTTP API requests, authentication, and site parsing. Prefer a provider's documented API; otherwise parse only pages the user may normally access. Do not bypass authentication, subscriptions, DRM, rate limits, or access controls. Return normalised track records to Relay; never write Relay's database or control playback directly. The included demo source exposes three short test streams so browsing, search, and playback can be checked before building a real provider.
 
+Two source shapes beyond a plain public API are allowed. **Account-based sources** ask the user for their own credentials through `RelaySourceSetting` (`TEXT`) — never embed or log them. **Peer-to-peer sources** speak the network's protocol directly, log in with the user's account, and serve transfers over `http://127.0.0.1:<port>/...` (loopback only; Relay's host rejects every other `http://` URL). See `relay-extensions/EXTENSION_AUTHORING.md` §1.1 and §1.5 for the exact rules; the Soulseek source in `relay-extensions` is the reference implementation.
+
 Relay sends plain text for an all-field search and `title:`, `artist:`, or `album:` prefixes for field searches. Empty text is always a browse request.
 
 Because trusted source code runs in Relay's process, only add repositories whose signing keys you trust. Relay keeps an APK disabled if its signer, source metadata, API version, or entry class fails validation.
